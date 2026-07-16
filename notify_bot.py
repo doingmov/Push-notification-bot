@@ -61,7 +61,6 @@ def main():
                     send_review_notification(bot, chat_id, attempt)
 
         except requests.exceptions.ReadTimeout:
-            logger.info("Read timeout, retrying...")
             continue
         except (requests.exceptions.ConnectionError, requests.exceptions.Timeout):
             logger.warning("Connection error, sleeping before retry...")
