@@ -9,6 +9,17 @@ from dotenv import load_dotenv
 logger = logging.getLogger("devman_bot")
 
 
+class TelegramLogsHandler(logging.Handler):
+    def __init__(self, tg_bot, chat_id):
+        super().__init__()
+        self.tg_bot = tg_bot
+        self.chat_id = chat_id
+
+    def emit(self, record):
+        log_entry = self.format(record)
+        self.tg_bot.send_message(chat_id=self.chat_id, text=log_entry)
+
+
 def send_review_notification(bot, chat_id, attempt):
     lesson_title = attempt["lesson_title"]
     lesson_url = attempt.get("lesson_url", "")
@@ -37,6 +48,8 @@ def main():
     logging.basicConfig(level=logging.INFO)
 
     bot = telegram.Bot(token=tg_token)
+    logger.info("Бот запущен")
+    logger.addHandler(TelegramLogsHandler(bot, chat_id))
     headers = {"Authorization": f"Token {devman_token}"}
     url = "https://dvmn.org/api/long_polling/"
     timestamp = None
