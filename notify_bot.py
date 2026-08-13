@@ -79,7 +79,9 @@ def main():
             logger.warning("Connection error, sleeping before retry...")
             time.sleep(10)
             continue
-
+        except Exception:
+            logger.exception("Бот упал с ошибкой:")
+            time.sleep(10)
 
 if __name__ == "__main__":
     main()
